@@ -1,0 +1,13 @@
+# normalize line endings
+* text=auto
+
+# enforce LF for common text files
+*.php text eol=lf
+*.js  text eol=lf
+*.css text eol=lf
+*.blade.php text eol=lf
+*.scss text eol=lf
+
+/.github export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
