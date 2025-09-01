@@ -48,9 +48,6 @@
                             <a href="{{ route('feed-purchases.index') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
                                 {{ __('Pembelian Pakan') }}
                             </a>
-                            <a href="{{ route('feeding-logs.index') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
-                                {{ __('Pemberian Pakan') }}
-                            </a>
                         </x-slot>
                     </x-dropdown>
                 </div>
@@ -85,6 +82,28 @@
                         </x-slot>
                     </x-dropdown>
                 </div>
+
+                {{-- Admin dropdown (only visible for Admin role) --}}
+                @if(auth()->check() && strtolower(optional(auth()->user())->role ?? '') === 'admin')
+                    <div class="relative">
+                        <x-dropdown align="left" width="48">
+                            <x-slot name="trigger">
+                                <button class="inline-flex items-center px-3 py-2 text-sm font-normal text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md focus:outline-none">
+                                    {{ __('Admin') }}
+                                    <svg class="ml-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            </x-slot>
+
+                            <x-slot name="content">
+                                <a href="{{ route('admin.users.index') }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    {{ __('Users') }}
+                                </a>
+                            </x-slot>
+                        </x-dropdown>
+                    </div>
+                @endif
             </div>
         </div>
 

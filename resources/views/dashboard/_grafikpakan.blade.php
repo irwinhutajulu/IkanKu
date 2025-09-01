@@ -1,21 +1,8 @@
 @php
-    // 7 hari terakhir (label yyyy-mm-dd)
-    $days = collect(range(6, 0))->map(fn($i) => \Carbon\Carbon::today()->subDays($i)->format('Y-m-d'))->toArray();
-
-    // ambil total pakan per hari (pastikan nama tabel/kolom sesuai)
-    $from = \Carbon\Carbon::today()->subDays(6)->startOfDay();
-    $rows = \Illuminate\Support\Facades\DB::table('stock_consumption_log')
-        ->select(\Illuminate\Support\Facades\DB::raw("date(created_at) as day"), \Illuminate\Support\Facades\DB::raw("sum(quantity_consumed_kg) as total"))
-        ->where('created_at', '>=', $from)
-        ->groupBy('day')
-        ->pluck('total', 'day')
-        ->toArray();
-
-    // friendly labels + daily totals (non-kumulatif)
-    $labels = array_map(fn($d) => \Carbon\Carbon::parse($d)->format('d M'), $days);
-    $dailyTotals = array_map(fn($d) => isset($rows[$d]) ? (float) $rows[$d] : 0.0, $days);
-
-    $sum7 = array_sum($dailyTotals);
+    // Partial expects controller to provide $labels and $dailyTotals.
+    $labels = $labels ?? [];
+    $dailyTotals = $dailyTotals ?? [];
+    $sum7 = $sum7 ?? (is_array($dailyTotals) ? array_sum($dailyTotals) : 0);
 @endphp
 
 <div class="rounded-2xl p-6 bg-white/5 backdrop-blur-md border border-white/6 shadow-lg mb-6">

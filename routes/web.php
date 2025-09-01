@@ -11,7 +11,7 @@ use App\Http\Controllers\FeedTypeController;
 use App\Http\Controllers\PondController;
 use App\Http\Controllers\HarvestEventController;
 
-Route::middleware(['web', 'auth'])->group(function () {
+Route::middleware(['auth','verified'])->group(function () {
     // core resources
     Route::resource('feeding-logs', FeedingLogController::class);
     Route::resource('cycles', CultivationCycleController::class);
@@ -35,6 +35,11 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // User management (admin)
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
+    });
 });
 
 // public / unauthenticated routes
@@ -42,8 +47,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// dashboard handled by controller
+Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])
+    ->middleware(['auth','verified'])
+    ->name('dashboard');
 
 require __DIR__.'/auth.php';

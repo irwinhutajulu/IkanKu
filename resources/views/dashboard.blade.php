@@ -129,8 +129,9 @@
             $rawLogs = collect();
         }
 
-        // order so oldest of the last 10 is on top, newest at bottom
-        $feedLogs = $rawLogs->reverse()->values();
+        // prepare feedLogs for the view (oldest first)
+        $feedLogs = ($rawLogs instanceof \Illuminate\Support\Collection) ? $rawLogs->reverse()->values() : collect();
+
     @endphp
 
     <!-- make default text light so dark text on dark background becomes visible -->
@@ -162,7 +163,7 @@
              </div>
 
              <!-- chart card (glass / neon) -->
-             @include('dashboard._grafikpakan')
+             @include('dashboard._grafikpakan', compact('labels','dailyTotals','sum7'))
 
              <!-- SSH-like feeding log (10 entries) -->
              <div class="rounded-2xl p-4 bg-gradient-to-b from-black/60 to-slate-900/60 border border-white/6 shadow-lg">

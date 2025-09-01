@@ -91,6 +91,28 @@
                             </x-responsive-nav-link>
                         </div>
                     </div>
+
+                    {{-- Admin section (responsive) - only visible for Admin role --}}
+                    @if(auth()->check() && strtolower(optional(auth()->user())->role ?? '') === 'admin')
+                        <div x-data="{ adminOpen: false }" class="px-3">
+                            <button
+                                @click="adminOpen = !adminOpen"
+                                :aria-expanded="adminOpen.toString()"
+                                class="w-full flex items-center justify-between px-2 py-2 text-sm font-normal text-gray-700 dark:text-gray-200 rounded hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none"
+                            >
+                                <span class="text-sm font-normal text-gray-500 dark:text-gray-400">{{ __('Admin') }}</span>
+                                <svg :class="adminOpen ? 'transform rotate-180' : ''" class="h-4 w-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+
+                            <div x-show="adminOpen" x-cloak class="mt-1 space-y-1 pl-3">
+                                <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')" class="text-sm font-normal">
+                                    {{ __('Users') }}
+                                </x-responsive-nav-link>
+                            </div>
+                        </div>
+                    @endif
                 </nav>
             </div>
 
@@ -118,7 +140,7 @@
                     </div>
                 </div>
 
-                <div class="space-y-1">
+                <div class="pt-2 pb-3 space-y-1">
                     <x-responsive-nav-link :href="route('profile.edit')" class="text-sm font-normal">
                         {{ __('Profile') }}
                     </x-responsive-nav-link>
