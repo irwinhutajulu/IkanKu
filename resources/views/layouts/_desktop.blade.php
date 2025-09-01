@@ -84,7 +84,7 @@
                 </div>
 
                 {{-- Admin dropdown (only visible for Admin role) --}}
-                @if(auth()->check() && strtolower(optional(auth()->user())->role ?? '') === 'admin')
+                @if(auth()->check() && strtolower(optional(auth()->user())->role ?? '') === 'Admin')
                     <div class="relative">
                         <x-dropdown align="left" width="48">
                             <x-slot name="trigger">
