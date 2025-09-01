@@ -10,6 +10,7 @@ use App\Http\Controllers\CycleDetailController;
 use App\Http\Controllers\FeedTypeController;
 use App\Http\Controllers\PondController;
 use App\Http\Controllers\HarvestEventController;
+use Illuminate\Http\Request;
 
 Route::middleware(['auth','verified'])->group(function () {
     // core resources
@@ -42,9 +43,18 @@ Route::middleware(['auth','verified'])->group(function () {
     });
 });
 
-// public / unauthenticated routes
-Route::get('/', function () {
-    return view('welcome');
+/*
+ | ------------------------------------------------------------
+ | Default root -> redirect to login (or dashboard if already auth)
+ | ------------------------------------------------------------
+ |
+ | If user is authenticated send to dashboard, otherwise to login.
+ | Requires auth routes (login) to be available (breeze/jetstream/etc).
+ */
+Route::get('/', function (Request $request) {
+    return $request->user()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
 });
 
 // dashboard handled by controller
